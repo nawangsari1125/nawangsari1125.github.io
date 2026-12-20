@@ -1215,8 +1215,8 @@ body.dark-mode #profil div[style*="color:#1e293b"] {
         <div style="font-size: 0.72rem; font-weight: 700; letter-spacing: 0.5px; color: #f2bd45; margin-bottom: 4px;">
             ⏳ HITUNG MUNDUR AGENDA
         </div>
-        <h4 id="countdown-title" style="margin: 0 0 2px 0; font-size: 1rem; font-weight: 700;">Asesmen Sumatif Akhir Semester</h4>
-        <p id="countdown-date-info" style="margin: 0; font-size: 0.78rem; opacity: 0.85;">Menuju hari pelaksanaan sumatif akhir semester 1</p>
+        <h4 id="countdown-title" style="margin: 0 0 2px 0; font-size: 1rem; font-weight: 700;">Mulai Semester II</h4>
+        <p id="countdown-date-info" style="margin: 0; font-size: 0.78rem; opacity: 0.85;">Menuju hari pertama masuk di semester II</p>
     </div>
     
     <!-- Bagian Kanan: Kotak Angka Waktu (Lebih Kecil & Sejajar) -->
@@ -2768,14 +2768,14 @@ function formatIsiPengumuman(rawText) {
         });
     }
   
-    const targetDate = new Date(2026, 11, 7, 7, 0, 0).getTime();
+    const targetDate = new Date(2027, 0, 4, 7, 0, 0).getTime();
     const countdownTimer = setInterval(function() {
         const now = new Date().getTime();
         const distance = targetDate - now;
 
         if (distance < 0) {
             clearInterval(countdownTimer);
-            document.getElementById("countdown-title").innerHTML = "Agenda Sedang Berlangsung / Telah Selesai";
+            document.getElementById("countdown-title").innerHTML = "Semester II Tahun Ajaran 2026/2027 Telah Dimulai";
             document.getElementById("days").innerHTML = "0";
             document.getElementById("hours").innerHTML = "0";
             document.getElementById("minutes").innerHTML = "0";
