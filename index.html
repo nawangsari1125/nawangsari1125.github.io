@@ -1091,7 +1091,26 @@ body.dark-mode #profil div[style*="color:#1e293b"] {
   .card-bottom-right { bottom: 3%; right: -2%; }
   .card-bottom-left { bottom: 3%; left: -2%; }
 }
+/* Cegah kolom teks kiri terpotong di grid hero */
+.hero-grid,
+.hero-inner {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+}
 
+/* Rapikan kartu agar tidak terlalu tinggi */
+.label-card {
+  max-width: 220px;
+  padding: 9px 13px;
+}
+
+/* Contoh penyeimbang sisi kiri jika ingin lebih simetris */
+.card-mid-left {
+  top: 46%;
+  left: -6%;
+  animation-delay: 1.2s;
+}
   
 </style>
 
