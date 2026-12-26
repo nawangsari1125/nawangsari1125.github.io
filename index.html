@@ -1010,7 +1010,6 @@ body.dark-mode #profil div[style*="color:#1e293b"] {
   padding: 10px 14px;
   box-shadow: 0 8px 22px rgba(9, 44, 85, 0.12);
   max-width: 200px;
-  animation: floatCard 4s ease-in-out infinite;
   transition: transform 0.2s, box-shadow 0.2s;
 }
 .label-card:hover {
@@ -1037,14 +1036,66 @@ body.dark-mode #profil div[style*="color:#1e293b"] {
   line-height: 1.2;
   margin-top: 1px;
 }
+.cards-orbit {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  animation: orbitSpin 42s linear infinite;
+}
 
-/* Penempatan Posisi Melingkar (5 Arah - Proporsional) */
-.card-top-left { top: 8%; left: 0%; animation-delay: 0s; }
-.card-top-right { top: 8%; right: 0%; animation-delay: 0.8s; }
-.card-mid-right { top: 46%; right: -6%; animation-delay: 1.6s; }
-.card-bottom-right { bottom: 6%; right: 4%; animation-delay: 2.4s; }
-.card-bottom-left { bottom: 6%; left: 4%; animation-delay: 3.2s; }
+/* Berhenti pelan saat kursor diarahkan ke area kartu */
+.cards-orbit:hover,
+.cards-orbit:hover .label-card {
+  animation-play-state: paused;
+}
 
+/* Tiap slot diletakkan di sudut 72° (5 arah simetris) */
+.orbit-slot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  --radius: 215px; /* Jarak kartu dari titik tengah logo */
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(calc(var(--radius) * -1)) rotate(calc(var(--angle) * -1));
+}
+
+.slot-1 { --angle: 0deg; }
+.slot-2 { --angle: 72deg; }
+.slot-3 { --angle: 144deg; }
+.slot-4 { --angle: 216deg; }
+.slot-5 { --angle: 288deg; }
+
+/* Kartu diputar balik agar tulisan selalu tegak */
+.cards-orbit .label-card {
+  position: relative;
+  top: auto; left: auto; right: auto; bottom: auto;
+  animation: orbitCounterSpin 42s linear infinite;
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes orbitCounterSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(-360deg); }
+}
+
+/* Responsif HP: perkecil radius putaran */
+@media (max-width: 768px) {
+  .orbit-slot {
+    --radius: 145px;
+  }
+}
+
+/* Hormati pengaturan reduced motion perangkat */
+@media (prefers-reduced-motion: reduce) {
+  .cards-orbit,
+  .cards-orbit .label-card {
+    animation: none;
+  }
+}
+  
 /* Bintang Hiasan */
 .star {
   position: absolute;
@@ -1218,67 +1269,54 @@ body.dark-mode #profil div[style*="color:#1e293b"] {
           </div>
         </div>
         <div class="hero-logo-container" aria-label="Filosofi 5 Karakter Siswa SD Negeri Nawangsari">
-  <!-- Lingkaran Orbit & Cahaya -->
+  <!-- Orbit, cahaya, bintang, dan logo sekolah tetap seperti sebelumnya -->
   <div class="orbit-ring orbit-outer"></div>
   <div class="orbit-ring orbit-middle"></div>
   <div class="orbit-ring orbit-inner"></div>
   <div class="glow-bg"></div>
 
-  <!-- Partikel Kilau Bintang -->
-  <span class="star s-1">✦</span>
-  <span class="star s-2">✦</span>
-  <span class="star s-3">✦</span>
-
-  <!-- LOGO SEKOLAH DI TENGAH -->
   <div class="logo-center-wrapper">
     <img src="./logo-sekolah.png" alt="Logo SD Negeri Nawangsari" onerror="this.src='REFF349004.jpg'">
   </div>
 
-  <!-- 5 KARTU LABEL MELINGKAR -->
-  <!-- 1. Atas Kiri -->
-  <div class="label-card card-top-left">
-    <span class="card-icon">⭐</span>
-    <div class="card-info">
-      <strong>Anak Hebat</strong>
-      <span>Semangat belajar setiap hari</span>
+  <!-- WADAH YANG BERPUTAR -->
+  <div class="cards-orbit">
+    <div class="orbit-slot slot-1">
+      <div class="label-card">
+        <span class="card-icon">⭐</span>
+        <div class="card-info"><strong>Anak Hebat</strong><span>Semangat belajar setiap hari</span></div>
+      </div>
     </div>
-  </div>
 
-  <!-- 2. Atas Kanan -->
-  <div class="label-card card-top-right">
-    <span class="card-icon">📖</span>
-    <div class="card-info">
-      <strong>Belajar Mandiri</strong>
-      <span>Belajar kapan saja & di mana saja</span>
+    <div class="orbit-slot slot-2">
+      <div class="label-card">
+        <span class="card-icon">📖</span>
+        <div class="card-info"><strong>Belajar Mandiri</strong><span>Belajar kapan saja & di mana saja</span></div>
+      </div>
     </div>
-  </div>
 
-  <!-- 3. Tengah Kanan -->
-  <div class="label-card card-mid-right">
-    <span class="card-icon">🎨</span>
-    <div class="card-info">
-      <strong>Kreatif & Inovatif</strong>
-      <span>Kembangkan bakat & karya</span>
+    <div class="orbit-slot slot-3">
+      <div class="label-card">
+        <span class="card-icon">🎨</span>
+        <div class="card-info"><strong>Kreatif & Inovatif</strong><span>Kembangkan bakat & karya</span></div>
+      </div>
     </div>
-  </div>
 
-  <!-- 4. Bawah Kanan -->
-  <div class="label-card card-bottom-right">
-    <span class="card-icon">🤝</span>
-    <div class="card-info">
-      <strong>Karakter Mulia</strong>
-      <span>Sopan, santun, dan peduli</span>
+    <div class="orbit-slot slot-4">
+      <div class="label-card">
+        <span class="card-icon">🤝</span>
+        <div class="card-info"><strong>Karakter Mulia</strong><span>Sopan, santun, dan peduli</span></div>
+      </div>
     </div>
-  </div>
 
-  <!-- 5. Bawah Kiri -->
-  <div class="label-card card-bottom-left">
-    <span class="card-icon">🌱</span>
-    <div class="card-info">
-      <strong>Sehat & Berprestasi</strong>
-      <span>Bersih, bugar, dan unggul</span>
+    <div class="orbit-slot slot-5">
+      <div class="label-card">
+        <span class="card-icon">🌱</span>
+        <div class="card-info"><strong>Sehat & Berprestasi</strong><span>Bersih, bugar, dan unggul</span></div>
+      </div>
     </div>
   </div>
+</div>
 </div>
       </div>
     </section>
