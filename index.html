@@ -931,6 +931,168 @@ body.dark-mode #profil div[style*="color:#1e293b"] {
   color: #ffffff;
   transform: translateY(-1px);
 }
+
+  
+  .hero-logo-container {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+/* Lingkaran Orbit */
+.orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+}
+.orbit-outer {
+  width: 90%; height: 90%;
+  animation: rotateOrbit 45s linear infinite;
+}
+.orbit-middle {
+  width: 72%; height: 72%;
+  border-style: dotted;
+  border-color: rgba(242, 189, 69, 0.35);
+  animation: rotateOrbit 30s linear infinite reverse;
+}
+.orbit-inner {
+  width: 54%; height: 54%;
+  border-color: rgba(255, 255, 255, 0.15);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 30%, transparent 70%);
+}
+
+.glow-bg {
+  position: absolute;
+  width: 45%; height: 45%;
+  background: radial-gradient(circle, rgba(18, 93, 165, 0.35) 0%, transparent 75%);
+  filter: blur(20px);
+  z-index: 1;
+}
+
+/* Logo di Tengah */
+.logo-center-wrapper {
+  position: relative;
+  z-index: 5;
+  width: 32%;
+  aspect-ratio: 1 / 1;
+  background: #ffffff;
+  border-radius: 50%;
+  padding: 12px;
+  box-shadow: 0 12px 36px rgba(9, 44, 85, 0.22), 0 0 0 8px rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.logo-center-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Gaya Kartu Label */
+.label-card {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(6px);
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 10px 14px;
+  box-shadow: 0 8px 22px rgba(9, 44, 85, 0.12);
+  max-width: 200px;
+  animation: floatCard 4s ease-in-out infinite;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.label-card:hover {
+  transform: scale(1.04);
+  box-shadow: 0 12px 28px rgba(9, 44, 85, 0.2);
+  background: #ffffff;
+}
+
+.card-icon {
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+.card-info strong {
+  display: block;
+  font-size: 0.82rem;
+  color: #092c55;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.card-info span {
+  display: block;
+  font-size: 0.68rem;
+  color: #526982;
+  line-height: 1.2;
+  margin-top: 1px;
+}
+
+/* Penempatan Posisi Melingkar (5 Arah) */
+.card-top-left { top: 8%; left: 0%; animation-delay: 0s; }
+.card-top-right { top: 8%; right: 0%; animation-delay: 0.8s; }
+.card-mid-right { top: 46%; right: -6%; animation-delay: 1.6s; }
+.card-bottom-right { bottom: 6%; right: 4%; animation-delay: 2.4s; }
+.card-bottom-left { bottom: 6%; left: 4%; animation-delay: 3.2s; }
+
+/* Bintang Hiasan */
+.star {
+  position: absolute;
+  color: #f2bd45;
+  font-size: 1.1rem;
+  pointer-events: none;
+  animation: twinkle 2.5s infinite ease-in-out;
+}
+.s-1 { top: 32%; left: 16%; }
+.s-2 { top: 22%; right: 18%; }
+.s-3 { bottom: 38%; left: 12%; animation-delay: 1.2s; }
+
+/* Animasi */
+@keyframes rotateOrbit {
+  to { transform: rotate(360deg); }
+}
+@keyframes floatCard {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* Responsif Mobile */
+@media (max-width: 768px) {
+  .hero-logo-container {
+    max-width: 440px;
+    margin-top: 15px;
+  }
+  .label-card {
+    padding: 7px 10px;
+    max-width: 155px;
+    gap: 7px;
+    border-radius: 10px;
+  }
+  .card-icon { font-size: 1.1rem; }
+  .card-info strong { font-size: 0.72rem; }
+  .card-info span { font-size: 0.6rem; }
+  .card-top-left { top: 4%; left: -2%; }
+  .card-top-right { top: 4%; right: -2%; }
+  .card-mid-right { top: 44%; right: -8%; }
+  .card-bottom-right { bottom: 3%; right: -2%; }
+  .card-bottom-left { bottom: 3%; left: -2%; }
+}
+
+  
 </style>
 
 <script>
@@ -1036,13 +1198,69 @@ body.dark-mode #profil div[style*="color:#1e293b"] {
             <a class="btn btn-secondary" href="#aplikasi">Jelajahi Aplikasi →</a>
           </div>
         </div>
-        <div class="hero-visual" aria-label="Identitas sekolah">
-          <div class="hero-circle">
-            <img class="hero-logo" src="logo-sekolah.png" alt="Logo SD Negeri Nawangsari">
-          </div>
-          <div class="float-card float-one">🌟 Anak Hebat<small>Semangat belajar setiap hari</small></div>
-          <div class="float-card float-two">📖 Belajar Mandiri<small>Belajar kapan saja</small></div>
-        </div>
+        <div class="hero-logo-container" aria-label="Filosofi 5 Karakter Siswa SD Negeri Nawangsari">
+  <!-- Lingkaran Orbit & Cahaya -->
+  <div class="orbit-ring orbit-outer"></div>
+  <div class="orbit-ring orbit-middle"></div>
+  <div class="orbit-ring orbit-inner"></div>
+  <div class="glow-bg"></div>
+
+  <!-- Partikel Kilau Bintang -->
+  <span class="star s-1">✦</span>
+  <span class="star s-2">✦</span>
+  <span class="star s-3">✦</span>
+
+  <!-- LOGO SEKOLAH DI TENGAH -->
+  <div class="logo-center-wrapper">
+    <img src="./logo-sekolah.png" alt="Logo SD Negeri Nawangsari" onerror="this.src='REFF349004.jpg'">
+  </div>
+
+  <!-- 5 KARTU LABEL MELINGKAR -->
+  <!-- 1. Atas Kiri -->
+  <div class="label-card card-top-left">
+    <span class="card-icon">⭐</span>
+    <div class="card-info">
+      <strong>Anak Hebat</strong>
+      <span>Semangat belajar setiap hari</span>
+    </div>
+  </div>
+
+  <!-- 2. Atas Kanan -->
+  <div class="label-card card-top-right">
+    <span class="card-icon">📖</span>
+    <div class="card-info">
+      <strong>Belajar Mandiri</strong>
+      <span>Belajar kapan saja & di mana saja</span>
+    </div>
+  </div>
+
+  <!-- 3. Tengah Kanan -->
+  <div class="label-card card-mid-right">
+    <span class="card-icon">🎨</span>
+    <div class="card-info">
+      <strong>Kreatif & Inovatif</strong>
+      <span>Kembangkan bakat & karya</span>
+    </div>
+  </div>
+
+  <!-- 4. Bawah Kanan -->
+  <div class="label-card card-bottom-right">
+    <span class="card-icon">🤝</span>
+    <div class="card-info">
+      <strong>Karakter Mulia</strong>
+      <span>Sopan, santun, dan peduli</span>
+    </div>
+  </div>
+
+  <!-- 5. Bawah Kiri -->
+  <div class="label-card card-bottom-left">
+    <span class="card-icon">🌱</span>
+    <div class="card-info">
+      <strong>Sehat & Berprestasi</strong>
+      <span>Bersih, bugar, dan unggul</span>
+    </div>
+  </div>
+</div>
       </div>
     </section>
 
