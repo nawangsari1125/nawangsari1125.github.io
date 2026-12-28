@@ -705,15 +705,9 @@ footer.site-footer {
   font-size: 0.78rem !important;
 }
 
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: nowrap;
-}
-
-/* Menu publik: Kotak Biru Es tipis, ukuran font tetap */
-.nav-links a:not(.nav-guru) {
+/* Kotak biru es hanya untuk menu biasa */
+.nav-links a:not(.nav-guru):not(.nav-cta),
+body.dark-mode .nav-links a:not(.nav-guru):not(.nav-cta) {
   display: inline-flex;
   align-items: center;
   padding: 7px 12px;
@@ -724,34 +718,25 @@ footer.site-footer {
   font-weight: 700;
   white-space: nowrap;
   text-decoration: none;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.nav-links a:not(.nav-guru):hover {
-  background: rgba(147, 197, 253, 0.18);
-  border-color: rgba(186, 230, 253, 0.58);
-  color: #ffffff;
-}
-
-/* Ruang Guru: tetap menonjol dengan bingkai emas */
-.nav-links a.nav-guru {
-  display: inline-flex;
-  align-items: center;
-  padding: 7px 14px;
-  border-radius: 10px;
-  border: 1px solid rgba(242, 189, 69, 0.78);
-  background: rgba(242, 189, 69, 0.15);
-  color: #fde68a;
+/* Kunci warna kuning & teks gelap tombol Mulai Belajar (mode terang & gelap) */
+.nav-links a.nav-cta,
+body.dark-mode .nav-links a.nav-cta {
+  background: #f2bd45;
+  color: #092c55;
+  border: 1px solid #f2bd45;
+  border-radius: 999px;
+  padding: 8px 16px;
   font-weight: 800;
   white-space: nowrap;
   text-decoration: none;
-  transition: all 0.2s ease;
 }
 
-.nav-links a.nav-guru:hover {
-  background: rgba(242, 189, 69, 0.28);
-  border-color: #f2bd45;
-  color: #ffffff;
+.nav-links a.nav-cta:hover,
+body.dark-mode .nav-links a.nav-cta:hover {
+  background: #fbbf24;
+  color: #092c55;
 }
     
   </style>
