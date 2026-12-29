@@ -1196,6 +1196,68 @@ body.dark-mode #profil div[style*="color:#1e293b"] {
   left: -6%;
   animation-delay: 1.2s;
 }
+
+.guru-card-body {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) auto;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 14px;
+}
+
+.guru-list {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.65;
+}
+
+.guru-photo-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 64px);
+  grid-template-rows: repeat(2, auto);
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.guru-thumb {
+  margin: 0;
+  text-align: center;
+}
+
+.guru-thumb img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  display: block;
+}
+
+.guru-thumb figcaption {
+  margin-top: 2px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #475569;
+  line-height: 1.1;
+}
+
+@media (max-width: 900px) {
+  .guru-card-body {
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .guru-photo-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .guru-thumb img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+}
   
 </style>
 
@@ -2207,6 +2269,64 @@ Sebuah ruang tanpa batas yang tidak membutuhkan sejengkal pun tanah tambahan, na
               <li><strong>Penjaga Sekolah:</strong> Achmad Muzahidin.</li>
             </ul>
           </div>
+
+          <div class="guru-card-body">
+  <ul class="guru-list">
+    <li><strong>Kepala Sekolah:</strong> Repan, S.Pd</li>
+    <li><strong>Guru Kelas I:</strong> Nadila Agustina, S.Pd.</li>
+    <li><strong>Guru Kelas II:</strong> Teguh Widhi Antoko, S.Pd.</li>
+    <li><strong>Guru Kelas III:</strong> Fardani Krismananda H, S.Pd.</li>
+    <li><strong>Guru Kelas IV:</strong> Arie Noviana, S.Pd.</li>
+    <li><strong>Guru Kelas V:</strong> Priyadina Intan Nurani, S.Pd.</li>
+    <li><strong>Guru Kelas VI:</strong> Ahda Oman Choeruman, S.Pd.</li>
+    <li><strong>Guru PJOK:</strong> Ayu Prasetyowati, S.Pd.</li>
+    <li><strong>Guru PAI &amp; Budi Pekerti:</strong> Ainur Rohmah, S.Pd.</li>
+    <li><strong>Penjaga Sekolah:</strong> Achmad Muzahidin.</li>
+  </ul>
+
+  <div class="guru-photo-grid" aria-label="Foto Dewan Guru dan Tenaga Kependidikan">
+    <figure class="guru-thumb" title="Repan, S.Pd — Kepala Sekolah">
+      <img src="./repan.jpeg" alt="Repan, S.Pd">
+      <figcaption>KS</figcaption>
+    </figure>
+    <figure class="guru-thumb" title="Nadila Agustina, S.Pd. — Guru Kelas I">
+      <img src="./nadila.jpeg" alt="Nadila Agustina, S.Pd.">
+      <figcaption>Kls 1</figcaption>
+    </figure>
+    <figure class="guru-thumb" title="Teguh Widhi Antoko, S.Pd. — Guru Kelas II">
+      <img src="./widhi.jpeg" alt="Teguh Widhi Antoko, S.Pd.">
+      <figcaption>Kls 2</figcaption>
+    </figure>
+    <figure class="guru-thumb" title="Fardani Krismananda H, S.Pd. — Guru Kelas III">
+      <img src="./fardani.jpeg" alt="Fardani Krismananda H, S.Pd.">
+      <figcaption>Kls 3</figcaption>
+    </figure>
+    <figure class="guru-thumb" title="Arie Noviana, S.Pd. — Guru Kelas IV">
+      <img src="./novi.jpeg" alt="Arie Noviana, S.Pd.">
+      <figcaption>Kls 4</figcaption>
+    </figure>
+    <figure class="guru-thumb" title="Priyadina Intan Nurani, S.Pd. — Guru Kelas V">
+      <img src="./intan.jpeg" alt="Priyadina Intan Nurani, S.Pd.">
+      <figcaption>Kls 5</figcaption>
+    </figure>
+    <figure class="guru-thumb" title="Ahda Oman Choeruman, S.Pd. — Guru Kelas VI">
+      <img src="./ahda.jpeg" alt="Ahda Oman Choeruman, S.Pd.">
+      <figcaption>Kls 6</figcaption>
+    </figure>
+    <figure class="guru-thumb" title="Ayu Prasetyowati, S.Pd. — Guru PJOK">
+      <img src="./ayu.jpeg" alt="Ayu Prasetyowati, S.Pd.">
+      <figcaption>PJOK</figcaption>
+    </figure>
+    <figure class="guru-thumb" title="Ainur Rohmah, S.Pd. — Guru PAI & Budi Pekerti">
+      <img src="./ainur.jpeg" alt="Ainur Rohmah, S.Pd.">
+      <figcaption>PAI</figcaption>
+    </figure>
+    <figure class="guru-thumb" title="Achmad Muzahidin — Penjaga Sekolah">
+      <img src="./foto-guru/penjaga.jpg" alt="Achmad Muzahidin">
+      <figcaption>Staf</figcaption>
+    </figure>
+  </div>
+</div>
 
           <!-- Tombol Aksi Menuju Halaman Lengkap (Direktori Guru) -->
     <div style="border-top: 1px solid var(--line, #e4ebf3); padding-top: 16px; margin-top: 4px;">
