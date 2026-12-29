@@ -1197,18 +1197,34 @@ body.dark-mode #profil div[style*="color:#1e293b"] {
   animation-delay: 1.2s;
 }
 
+/* Paksa daftar nama di kiri & grid 5x2 di kanan (desktop) */
 .guru-card-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(260px, 340px);
-  align-items: center;
-  gap: 20px;
+  display: grid !important;
+  grid-template-columns: minmax(240px, 1fr) minmax(300px, 380px) !important;
+  align-items: start !important;
+  gap: 20px !important;
   margin-bottom: 14px;
 }
 
+.guru-list {
+  margin: 0;
+  padding-left: 18px;
+  line-height: 1.65;
+  min-width: 0;
+}
+
 .guru-photo-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
   gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.guru-thumb {
+  margin: 0;
+  text-align: center;
+  min-width: 0;
 }
 
 .guru-thumb img {
@@ -1222,10 +1238,30 @@ body.dark-mode #profil div[style*="color:#1e293b"] {
   display: block;
 }
 
+.guru-thumb figcaption {
+  margin-top: 3px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #475569;
+  line-height: 1.1;
+}
+  .guru-avatar-placeholder {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  border: 1.5px dashed #94a3b8;
+  background: #f1f5f9;
+  color: #092c55;
+  font-weight: 800;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 @media (max-width: 820px) {
   .guru-card-body {
-    grid-template-columns: 1fr;
-    align-items: start;
+    grid-template-columns: 1fr !important;
   }
 }
   
@@ -2278,9 +2314,9 @@ Sebuah ruang tanpa batas yang tidak membutuhkan sejengkal pun tanah tambahan, na
       <figcaption>PAI</figcaption>
     </figure>
     <figure class="guru-thumb" title="Achmad Muzahidin — Penjaga Sekolah">
-      <img src="./foto-guru/penjaga.jpg" alt="Achmad Muzahidin">
-      <figcaption>Staf</figcaption>
-    </figure>
+  <div class="guru-avatar-placeholder" aria-hidden="true">AM</div>
+  <figcaption>Staf</figcaption>
+</figure>
   </div>
 </div>
 
