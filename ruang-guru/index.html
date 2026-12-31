@@ -854,57 +854,6 @@ body.dark-mode .portal-card.is-ready {
         setUnlocked(false);
       });
     })();
-
-    <style>
-  /* Menu SIAP (ada aplikasi / bukan "menyusul") */
-  [data-ready="true"] {
-    border: 2px solid #eab308 !important;
-    background: linear-gradient(180deg, #fffdf2 0%, #fef9c3 100%) !important;
-    box-shadow: 0 6px 18px rgba(202, 138, 4, 0.14) !important;
-  }
-
-  /* Menu BELUM SIAP ("menyusul, butuh masukan dan ide") */
-  [data-ready="false"] {
-    border: 1px solid #e2e8f0 !important;
-    background: #f8fafc !important;
-    opacity: 0.86;
-  }
-
-  body.dark-mode [data-ready="true"] {
-    background: rgba(242, 189, 69, 0.12) !important;
-    border-color: #f2bd45 !important;
-  }
-</style>
-
-<script>
-  (function () {
-    const scope = document.querySelector('#ruang-guru, .ruang-guru, main') || document;
-    const candidates = scope.querySelectorAll('a, button, .card, .menu-card, .portal-card, [class*="card"]');
-
-    candidates.forEach((el) => {
-      // Fokus ke kartu menu yang punya judul + deskripsi (hindari pembungkus kolom besar)
-      const text = (el.innerText || '').trim().toLowerCase();
-      if (!text || text.length > 220) return;
-
-      const isMenuItem =
-        text.includes('generator') ||
-        text.includes('rapor') ||
-        text.includes('leger') ||
-        text.includes('sampul') ||
-        text.includes('buku induk') ||
-        text.includes('absensi') ||
-        text.includes('konseling') ||
-        text.includes('mutasi') ||
-        text.includes('arkas') ||
-        text.includes('pbd');
-
-      if (!isMenuItem) return;
-
-      const isComingSoon = text.includes('menyusul');
-      el.setAttribute('data-ready', isComingSoon ? 'false' : 'true');
-    });
-  })();
-</script>
   </script>
 </body>
 </html>
