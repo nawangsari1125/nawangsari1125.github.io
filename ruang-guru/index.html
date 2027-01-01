@@ -6,18 +6,51 @@
   <title>Portal Guru & Administrasi - SD Negeri Nawangsari</title>
   <style>
     :root {
-      --primary-dark: #163a63;
-      --primary: #1f5692;
-      --primary-light: #e8f1fb;
-      --accent-green: #1e8e5a;
-      --accent-green-bg: #e6f6ee;
-      --bg-page: #f3f6fa;
+      --primary-dark: #0f2e52;
+      --primary: #1a4d85;
+      --bg-page: #f6f8fb;
       --bg-card: #ffffff;
       --text-main: #1e293b;
-      --text-muted: #526277;
-      --border: #dce5f0;
-      --shadow: 0 4px 14px rgba(22, 58, 99, 0.06);
-      --radius: 12px;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --radius-inner: 12px;
+
+      /* 4 Pillars Color System */
+      --pilar-1-primary: #0d9488;
+      --pilar-1-bg: #f0fdfa;
+      --pilar-1-border: #99f6e4;
+      --pilar-1-text: #0f766e;
+
+      --pilar-2-primary: #2563eb;
+      --pilar-2-bg: #eff6ff;
+      --pilar-2-border: #bfdbfe;
+      --pilar-2-text: #1d4ed8;
+
+      --pilar-3-primary: #ea580c;
+      --pilar-3-bg: #fff7ed;
+      --pilar-3-border: #ffedd5;
+      --pilar-3-text: #c2410c;
+
+      --pilar-4-primary: #7c3aed;
+      --pilar-4-bg: #faf5ff;
+      --pilar-4-border: #edd9ff;
+      --pilar-4-text: #6d28d9;
+
+      /* Status Menu Colors */
+      --ready-border: #16a34a;
+      --ready-outline: #86efac;
+      --ready-bg: #f0fdf4;
+      --ready-text: #15803d;
+
+      --soon-border: #eab308;
+      --soon-outline: #fde047;
+      --soon-bg: #fefce8;
+      --soon-text: #a16207;
+
+      --shadow-sm: 0 2px 8px rgba(15, 46, 82, 0.04);
+      --shadow-md: 0 8px 24px rgba(15, 46, 82, 0.06);
+      --shadow-hover: 0 12px 28px rgba(15, 46, 82, 0.12);
     }
 
     * {
@@ -33,13 +66,8 @@
       line-height: 1.5;
     }
 
-    body.is-locked {
-      overflow: hidden;
-    }
-
-    body.is-locked #portalShell {
-      display: none;
-    }
+    body.is-locked { overflow: hidden; }
+    body.is-locked #portalShell { display: none; }
 
     /* Layar Kunci Password */
     .auth-overlay {
@@ -53,485 +81,263 @@
       background:
         radial-gradient(circle at 18% 20%, rgba(242, 189, 69, 0.22), transparent 40%),
         radial-gradient(circle at 82% 80%, rgba(30, 142, 90, 0.16), transparent 42%),
-        linear-gradient(145deg, #102a49 0%, #163a63 55%, #1d4d82 100%);
+        linear-gradient(145deg, #0d233c 0%, #0f2e52 55%, #184475 100%);
     }
 
-    .auth-overlay.is-hidden {
-      display: none;
-    }
+    .auth-overlay.is-hidden { display: none; }
 
     .auth-card {
       width: 100%;
       max-width: 420px;
       background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px 24px;
-      box-shadow: 0 22px 50px rgba(8, 22, 40, 0.35);
+      border-radius: 20px;
+      padding: 32px 26px;
+      box-shadow: 0 24px 60px rgba(6, 17, 33, 0.4);
     }
 
-    .auth-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
+    .auth-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
     .auth-logo {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      width: 48px; height: 48px; border-radius: 12px;
+      background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+      color: var(--primary-dark); font-weight: 800;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-
-    .auth-brand h1 {
-      font-size: 17px;
-      color: var(--primary-dark);
-    }
-
-    .auth-brand p {
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-
-    .auth-desc {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-
-    .auth-label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--primary-dark);
-      margin-bottom: 6px;
-    }
-
-    .auth-input-row {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
+    .auth-brand h1 { font-size: 18px; color: var(--primary-dark); }
+    .auth-brand p { font-size: 13px; color: var(--text-muted); }
+    .auth-desc { font-size: 13.5px; color: var(--text-muted); margin-bottom: 20px; }
+    .auth-label { display: block; font-size: 13px; font-weight: 700; color: var(--primary-dark); margin-bottom: 6px; }
+    .auth-input-row { display: flex; gap: 8px; margin-bottom: 12px; }
     .auth-input {
-      flex: 1;
-      padding: 11px 13px;
-      border: 1px solid #c7d5e6;
-      border-radius: 10px;
-      font-size: 14px;
-      color: var(--text-main);
-      outline: none;
+      flex: 1; padding: 12px 14px; border: 1.5px solid #cbd5e1;
+      border-radius: 10px; font-size: 14px; outline: none;
     }
-
-    .auth-input:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(31, 86, 146, 0.14);
-    }
-
+    .auth-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(26, 77, 133, 0.15); }
     .auth-toggle {
-      padding: 0 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #f8fafc;
-      color: var(--primary-dark);
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
+      padding: 0 14px; border: 1.5px solid #cbd5e1; border-radius: 10px;
+      background: #f8fafc; color: var(--text-main); font-size: 12.5px; font-weight: 600; cursor: pointer;
     }
-
-    .auth-error {
-      min-height: 20px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #b91c1c;
-      margin-bottom: 12px;
-    }
-
+    .auth-error { min-height: 20px; font-size: 12.5px; font-weight: 600; color: #dc2626; margin-bottom: 14px; }
     .auth-submit {
-      width: 100%;
-      padding: 12px 16px;
-      border: 0;
-      border-radius: 10px;
-      background: linear-gradient(90deg, #163a63 0%, #1f5692 100%);
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      width: 100%; padding: 13px 16px; border: 0; border-radius: 10px;
+      background: linear-gradient(135deg, #0f2e52 0%, #1a4d85 100%);
+      color: #ffffff; font-size: 14px; font-weight: 700; cursor: pointer;
     }
-
-    .auth-submit:hover {
-      opacity: 0.96;
-      transform: translateY(-1px);
-    }
-
     .auth-footer-link {
-      display: block;
-      text-align: center;
-      margin-top: 14px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--primary);
-      text-decoration: none;
-    }
-
-    .auth-footer-link:hover {
-      text-decoration: underline;
+      display: block; text-align: center; margin-top: 16px;
+      font-size: 13px; font-weight: 600; color: var(--primary); text-decoration: none;
     }
 
     /* Header Atas */
     .top-header {
-      background: linear-gradient(90deg, #163a63 0%, #1d4d82 100%);
+      background: linear-gradient(135deg, #0b1f38 0%, #12355e 100%);
       color: #ffffff;
-      padding: 14px 24px;
+      padding: 16px 24px;
     }
-
-    .container {
-      max-width: 1240px;
-      margin: 0 auto;
-    }
-
-    .header-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .container { max-width: 1280px; margin: 0 auto; }
+    .header-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 14px; }
     .brand-logo {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: #ffffff;
-      color: var(--primary-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      font-size: 18px;
-      overflow: hidden;
-      flex-shrink: 0;
+      width: 48px; height: 48px; border-radius: 12px; background: #ffffff;
+      color: var(--primary-dark); display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 16px; flex-shrink: 0;
     }
-
-    .brand-logo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .brand-title {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      opacity: 0.85;
-    }
-
-    .user-box {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      text-align: right;
-    }
-
+    .brand-title { font-size: 18px; font-weight: 800; letter-spacing: 0.5px; }
+    .brand-sub { font-size: 11.5px; opacity: 0.85; font-weight: 600; letter-spacing: 0.8px; }
+    .user-box { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+    .user-info { text-align: right; }
+    .user-info span { font-size: 11.5px; color: #cbd5e1; }
     .user-avatar {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: #e2ecf8;
-      color: var(--primary-dark);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
+      width: 38px; height: 38px; border-radius: 50%; background: rgba(255, 255, 255, 0.15);
+      display: flex; align-items: center; justify-content: center; font-size: 20px;
     }
-
     .lock-btn {
-      padding: 7px 12px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
+      padding: 8px 14px; border-radius: 8px; border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.1); color: #ffffff; font-size: 12px; font-weight: 600; cursor: pointer;
     }
 
-    .lock-btn:hover {
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    /* Navigasi Menu */
-    .navbar {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .nav-list {
-      display: flex;
-      list-style: none;
-      gap: 6px;
-      overflow-x: auto;
-      padding: 0 24px;
-      max-width: 1288px;
-      margin: 0 auto;
-    }
-
-    .nav-link {
-      display: inline-block;
-      padding: 13px 14px;
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-      white-space: nowrap;
-      border-bottom: 3px solid transparent;
-      transition: all 0.2s;
-    }
-
-    .nav-link:hover,
-    .nav-link.active {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
-    }
-
-    /* Main Content */
-    main {
-      padding: 24px;
-    }
+    main { padding: 32px 24px; }
 
     /* Hero Banner */
     .hero {
-      background: linear-gradient(120deg, #fff3df 0%, #f4f9ff 45%, #e8f4ee 100%);
+      background: linear-gradient(135deg, #ffffff 0%, #f4f8fd 100%);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 20px;
       padding: 36px 24px;
       text-align: center;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 4px;
+      background: linear-gradient(90deg, #0d9488, #2563eb, #ea580c, #7c3aed);
+    }
+    .hero h1 { font-size: clamp(24px, 3.2vw, 32px); color: var(--primary-dark); margin-bottom: 10px; font-weight: 800; }
+    .hero p { max-width: 720px; margin: 0 auto 18px; color: var(--text-muted); font-size: 15px; }
+    .badges { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    .badge {
+      background: #ffffff; border: 1px solid var(--border); color: #334155;
+      padding: 7px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow-sm);
+    }
+
+    /* Legenda Status Menu */
+    .legend-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
       margin-bottom: 24px;
     }
-
-    .hero h1 {
-      font-size: clamp(24px, 3vw, 34px);
-      color: var(--primary-dark);
-      margin-bottom: 10px;
-    }
-
-    .hero p {
-      max-width: 680px;
-      margin: 0 auto 20px;
-      color: var(--text-muted);
-      font-size: 15px;
-    }
-
-    .badges {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .badge {
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
+    .legend-item {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
     }
-
-    .badge.status-ok {
-      background: var(--accent-green-bg);
-      border-color: #b7e4cc;
-      color: var(--accent-green);
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
     }
+    .legend-swatch.ready { background: var(--ready-border); }
+    .legend-swatch.soon { background: var(--soon-border); }
 
-    /* Grid 4 Pilar Modul */
+    /* Grid 4 Pilar */
     .modules-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
-      gap: 18px;
-      margin-bottom: 24px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
     }
 
     .module-card {
       background: var(--bg-card);
-      border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 16px;
+      border-top: 4px solid var(--pilar-border-color);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
+    .module-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
+
+    .module-card.pilar-1 { --pilar-border-color: var(--pilar-1-primary); --pilar-theme-bg: var(--pilar-1-bg); --pilar-theme-text: var(--pilar-1-text); --pilar-btn-border: var(--pilar-1-border); }
+    .module-card.pilar-2 { --pilar-border-color: var(--pilar-2-primary); --pilar-theme-bg: var(--pilar-2-bg); --pilar-theme-text: var(--pilar-2-text); --pilar-btn-border: var(--pilar-2-border); }
+    .module-card.pilar-3 { --pilar-border-color: var(--pilar-3-primary); --pilar-theme-bg: var(--pilar-3-bg); --pilar-theme-text: var(--pilar-3-text); --pilar-btn-border: var(--pilar-3-border); }
+    .module-card.pilar-4 { --pilar-border-color: var(--pilar-4-primary); --pilar-theme-bg: var(--pilar-4-bg); --pilar-theme-text: var(--pilar-4-text); --pilar-btn-border: var(--pilar-4-border); }
 
     .module-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid #edf2f7;
+      display: flex; align-items: center; gap: 12px;
+      padding-bottom: 12px; border-bottom: 1.5px solid #f1f5f9;
     }
-
     .module-icon {
-      font-size: 24px;
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--primary-light);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      font-size: 20px; width: 42px; height: 42px; border-radius: 12px;
+      background: var(--pilar-theme-bg); color: var(--pilar-theme-text);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      border: 1px solid var(--pilar-btn-border);
     }
+    .module-title { font-size: 13.5px; font-weight: 700; color: var(--primary-dark); text-transform: uppercase; letter-spacing: 0.6px; }
 
-    .module-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--primary-dark);
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
+    .app-list { display: flex; flex-direction: column; gap: 11px; }
 
-    .app-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    /* Tombol Menu: Default = Siap (Hijau) */
     .app-btn {
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #fafcff;
+      padding: 13px 14px;
+      border: 1px solid var(--ready-outline);
+      border-left: 4px solid var(--ready-border);
+      border-radius: var(--radius-inner);
+      background: #ffffff;
       text-decoration: none;
       color: var(--text-main);
-      transition: all 0.2s ease;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 1px 3px rgba(15, 46, 82, 0.03);
     }
 
     .app-btn:hover {
-      border-color: var(--primary);
-      background: var(--primary-light);
-      transform: translateY(-1px);
+      border-color: #22c55e;
+      border-left-color: #15803d;
+      background: var(--ready-bg);
+      transform: translateY(-1.5px);
+      box-shadow: 0 6px 14px rgba(22, 163, 74, 0.12);
+    }
+
+    .app-btn::after {
+      content: "Siap";
+      margin-left: auto;
+      background: #dcfce7;
+      color: var(--ready-text);
+      border: 1px solid var(--ready-outline);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      flex-shrink: 0;
     }
 
     .app-btn-icon {
-      font-size: 20px;
-      flex-shrink: 0;
-      width: 28px;
-      text-align: center;
+      font-size: 18px; flex-shrink: 0; width: 34px; height: 34px;
+      border-radius: 8px; background: #f8fafc;
+      display: flex; align-items: center; justify-content: center;
     }
 
-    .app-btn-text strong {
-      display: block;
-      font-size: 13.5px;
-      color: var(--text-main);
+    .app-btn-text { flex: 1; min-width: 0; }
+    .app-btn-text strong { display: block; font-size: 13.5px; color: var(--text-main); font-weight: 600; margin-bottom: 2px; }
+    .app-btn-text span { display: block; font-size: 11.5px; color: var(--text-muted); line-height: 1.3; }
+
+    /* Tombol Menu: Segera Hadir (Kuning / Amber) */
+    .app-btn.is-coming-soon {
+      border-color: var(--soon-outline);
+      border-left: 4px solid var(--soon-border);
+      background: #fffdf5;
     }
 
-    .app-btn-text span {
-      display: block;
-      font-size: 12px;
-      color: var(--text-muted);
+    .app-btn.is-coming-soon:hover {
+      border-color: #facc15;
+      border-left-color: #ca8a04;
+      background: var(--soon-bg);
+      box-shadow: 0 6px 14px rgba(202, 138, 4, 0.12);
     }
 
-    /* Tautan Eksternal */
-    .external-section {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
+    .app-btn.is-coming-soon::after {
+      content: "Segera Hadir";
+      background: #fef9c3;
+      color: var(--soon-text);
+      border-color: var(--soon-outline);
     }
 
-    .external-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--primary-dark);
-      text-transform: uppercase;
-      margin-bottom: 12px;
-      letter-spacing: 0.4px;
-    }
+    .app-btn.is-coming-soon .app-btn-text span { color: #854d0e; }
 
-    .external-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .ext-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #ffffff;
-      color: var(--text-main);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      transition: all 0.2s;
-    }
-
-    .ext-pill:hover {
-      border-color: var(--primary);
-      background: var(--primary-light);
-      color: var(--primary);
-    }
-
-    /* Footer */
     footer {
-      text-align: center;
-      padding: 20px 24px 32px;
-      font-size: 12.5px;
-      color: var(--text-muted);
+      text-align: center; padding: 24px; font-size: 12.5px; color: var(--text-muted);
+      font-weight: 600; letter-spacing: 0.6px; border-top: 1px solid var(--border); background: #ffffff;
     }
 
     @media (max-width: 640px) {
-      .user-box {
-        text-align: left;
-      }
-      main {
-        padding: 16px;
-      }
-      .hero {
-        padding: 26px 16px;
-      }
+      .header-inner { flex-direction: column; align-items: flex-start; }
+      .user-box { width: 100%; justify-content: space-between; }
+      .user-info { text-align: left; }
+      main { padding: 16px; }
     }
   </style>
 </head>
 <body class="is-locked">
-
-  <!-- LAYAR KUNCI PASSWORD -->
   <div class="auth-overlay" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authTitle">
     <form class="auth-card" id="authForm">
       <div class="auth-brand">
@@ -541,19 +347,10 @@
           <p>SD Negeri Nawangsari</p>
         </div>
       </div>
-      <p class="auth-desc">
-        Masukkan kata sandi ruang guru untuk membuka portal administrasi, perangkat ajar, dan aplikasi raport.
-      </p>
+      <p class="auth-desc">Masukkan kata sandi ruang guru untuk membuka portal administrasi, perangkat ajar, dan aplikasi raport.</p>
       <label class="auth-label" for="authPassword">Kata Sandi</label>
       <div class="auth-input-row">
-        <input
-          class="auth-input"
-          type="password"
-          id="authPassword"
-          autocomplete="current-password"
-          placeholder="Masukkan kata sandi"
-          required
-        />
+        <input class="auth-input" type="password" id="authPassword" autocomplete="current-password" placeholder="Masukkan kata sandi" required />
         <button class="auth-toggle" type="button" id="togglePasswordBtn">Lihat</button>
       </div>
       <div class="auth-error" id="authError" aria-live="polite"></div>
@@ -562,54 +359,45 @@
     </form>
   </div>
 
-  <!-- KONTEN PORTAL -->
   <div id="portalShell">
-    <!-- HEADER -->
     <header class="top-header">
       <div class="container header-inner">
         <div class="brand">
-          <div class="brand-logo">
-            <!-- Ganti dengan <img src="assets/logo-sekolah.png" alt="Logo SD Negeri Nawangsari"> jika sudah ada file logo -->
-            SDN
-          </div>
+          <div class="brand-logo">SDN</div>
           <div>
             <div class="brand-title">SD NEGERI NAWANGSARI</div>
             <div class="brand-sub">PORTAL GURU &amp; ADMINISTRASI</div>
           </div>
         </div>
-
         <div class="user-box">
-          <div>
+          <div class="user-info">
             <strong>Selamat Datang,</strong><br />
-            Guru SD Negeri Nawangsari | Akun Belajar.id
+            <span>Guru SD Negeri Nawangsari | Akun Belajar.id</span>
           </div>
           <div class="user-avatar">👨‍🏫</div>
           <button type="button" class="lock-btn" id="lockPortalBtn">🔒 Kunci</button>
         </div>
       </div>
     </header>
-    
 
-    <!-- KONTEN UTAMA -->
     <main class="container" id="beranda">
-      <!-- Hero Banner -->
       <section class="hero">
         <h1>Pusat Administrasi &amp; Aplikasi Guru</h1>
-        <p>
-          Satu Portal untuk Segala Kebutuhan Mengajar, Perangkat Kurikulum Merdeka,
-          dan Pengolahan Rapor SD Negeri Nawangsari
-        </p>
+        <p>Satu Portal untuk Segala Kebutuhan Mengajar, Perangkat Kurikulum Merdeka, dan Pengolahan Rapor SD Negeri Nawangsari</p>
         <div class="badges">
-          <span class="badge">📅 Tahun Ajaran 2026/2027</span>
+          <span class="badge">📅 TA 2026/2027</span>
           <span class="badge">📘 Kurikulum Merdeka</span>
           <span class="badge">👥 6 Kelas</span>
         </div>
       </section>
 
-      <!-- Grid 4 Pilar Modul -->
+      <div class="legend-bar" aria-label="Keterangan status menu">
+        <span class="legend-item"><span class="legend-swatch ready"></span> Menu Siap Digunakan (Bingkai Hijau)</span>
+        <span class="legend-item"><span class="legend-swatch soon"></span> Segera Hadir (Bingkai Kuning)</span>
+      </div>
+
       <section class="modules-grid">
-        <!-- Pilar 1 -->
-        <article class="module-card" id="administrasi">
+        <article class="module-card pilar-1" id="administrasi">
           <div class="module-header">
             <div class="module-icon">📋</div>
             <h2 class="module-title">Administrasi &amp; Perangkat Ajar</h2>
@@ -625,29 +413,28 @@
             <a href="https://administrasi-guru-sd-nawangsari-2026-2027.ai.studio" class="app-btn" target="_blank" rel="noopener">
               <span class="app-btn-icon">🗓️</span>
               <div class="app-btn-text">
-                <strong>Generator RPP, Prota, Promes, Jurnal, Kaldik dkk</strong>
+                <strong>Generator RPP, Prota, Promes</strong>
                 <span>Lengkap TA 2026/2027</span>
               </div>
             </a>
-            <a href="#" class="app-btn" target="_blank" rel="noopener">
+            <a href="#" class="app-btn is-coming-soon" target="_blank" rel="noopener">
               <span class="app-btn-icon">📓</span>
               <div class="app-btn-text">
                 <strong>Buku Kerja Guru &amp; Absensi</strong>
-                <span>Menyusul, butuh masukan dan ide</span>
+                <span>Segera hadir, butuh masukan ide</span>
               </div>
             </a>
-            <a href="#" class="app-btn" target="_blank" rel="noopener">
+            <a href="#" class="app-btn is-coming-soon" target="_blank" rel="noopener">
               <span class="app-btn-icon">✅</span>
               <div class="app-btn-text">
                 <strong>Bank Soal &amp; Asesmen Kelas</strong>
-                <span>Menyusul, butuh masukan dan ide</span>
+                <span>Segera hadir, butuh masukan ide</span>
               </div>
             </a>
           </div>
         </article>
 
-        <!-- Pilar 2 -->
-        <article class="module-card" id="rapor">
+        <article class="module-card pilar-2" id="rapor">
           <div class="module-header">
             <div class="module-icon">📊</div>
             <h2 class="module-title">Aplikasi Rapor &amp; Penilaian</h2>
@@ -656,22 +443,22 @@
             <a href="https://raportsdnawangsarisemestersatu20262027.ai.studio/" class="app-btn" target="_blank" rel="noopener">
               <span class="app-btn-icon">📝</span>
               <div class="app-btn-text">
-                <strong>Aplikasi Rapor Kurikulum Merdeka</strong>
-                <span>Semester 1 /Ganjil</span>
+                <strong>Rapor Kurikulum Merdeka</strong>
+                <span>Semester 1 / Ganjil</span>
               </div>
             </a>
             <a href="https://aplikasi-raport-sd-n-nawangsari-semeter2-ta20262027.ai.studio/" class="app-btn" target="_blank" rel="noopener">
               <span class="app-btn-icon">📝</span>
               <div class="app-btn-text">
-                <strong>Aplikasi Rapor Kurikulum Merdeka</strong>
-                <span>Semester 2 /Genap</span>
+                <strong>Rapor Kurikulum Merdeka</strong>
+                <span>Semester 2 / Genap</span>
               </div>
             </a>
-            <a href="#" class="app-btn" target="_blank" rel="noopener">
+            <a href="#" class="app-btn is-coming-soon" target="_blank" rel="noopener">
               <span class="app-btn-icon">📑</span>
               <div class="app-btn-text">
                 <strong>Leger Nilai &amp; Rekap Semester</strong>
-                <span>Menyusul, butuh masukan dan ide</span>
+                <span>Segera hadir, butuh masukan ide</span>
               </div>
             </a>
             <a href="https://cetak-sampul-raport.netlify.app/" class="app-btn" target="_blank" rel="noopener">
@@ -684,80 +471,75 @@
           </div>
         </article>
 
-        <!-- Pilar 3 -->
-        <article class="module-card" id="kesiswaan">
+        <article class="module-card pilar-3" id="kesiswaan">
           <div class="module-header">
             <div class="module-icon">👥</div>
             <h2 class="module-title">Data &amp; Kesiswaan</h2>
           </div>
           <div class="app-list">
-            <a href="#" class="app-btn" target="_blank" rel="noopener">
+            <a href="#" class="app-btn is-coming-soon" target="_blank" rel="noopener">
               <span class="app-btn-icon">🗂️</span>
               <div class="app-btn-text">
                 <strong>Buku Induk &amp; Biodata Siswa</strong>
-                <span>Menyusul, butuh masukan dan ide</span>
+                <span>Segera hadir, butuh masukan ide</span>
               </div>
             </a>
-            <a href="#" class="app-btn" target="_blank" rel="noopener">
+            <a href="#" class="app-btn is-coming-soon" target="_blank" rel="noopener">
               <span class="app-btn-icon">🕒</span>
               <div class="app-btn-text">
                 <strong>Absensi &amp; Kehadiran Digital</strong>
-                <span>Menyusul, butuh masukan dan ide</span>
+                <span>Segera hadir, butuh masukan ide</span>
               </div>
             </a>
-            <a href="#" class="app-btn" target="_blank" rel="noopener">
+            <a href="#" class="app-btn is-coming-soon" target="_blank" rel="noopener">
               <span class="app-btn-icon">💬</span>
               <div class="app-btn-text">
                 <strong>Catatan Konseling &amp; Prestasi</strong>
-                <span>Menyusul, butuh masukan dan ide</span>
+                <span>Segera hadir, butuh masukan ide</span>
               </div>
             </a>
-            <a href="#" class="app-btn" target="_blank" rel="noopener">
+            <a href="#" class="app-btn is-coming-soon" target="_blank" rel="noopener">
               <span class="app-btn-icon">📥</span>
               <div class="app-btn-text">
                 <strong>Pangkalan Data Mutasi &amp; PPDB</strong>
-                <span>Menyusul, butuh masukan dan ide</span>
+                <span>Segera hadir, butuh masukan ide</span>
               </div>
             </a>
           </div>
         </article>
 
-        <!-- Pilar 4 -->
-        <article class="module-card" id="manajemen sekolah">
+        <article class="module-card pilar-4" id="manajemen-sekolah">
           <div class="module-header">
-            <div class="module-icon">📊</div>
-            <h2 class="module-title">Administrasi &amp; Manajemen Sekolah</h2>
+            <div class="module-icon">🏢</div>
+            <h2 class="module-title">Manajemen Sekolah</h2>
           </div>
           <div class="app-list">
             <a href="https://raporpbd-studio-generator-639042735815.asia-east1.run.app" class="app-btn" target="_blank" rel="noopener">
               <span class="app-btn-icon">📓</span>
               <div class="app-btn-text">
                 <strong>Arkas, RKT &amp; RKJM</strong>
-                <span>Analisa Raport Pendidikan</span>
+                <span>Analisa Rapor Pendidikan</span>
               </div>
-               </a>
+            </a>
             <a href="https://pbd-sekolah-rkt-rkjm-arkas-otomatis.ai.studio/" class="app-btn" target="_blank" rel="noopener">
-              <span class="app-btn-icon">📓</span>
+              <span class="app-btn-icon">📊</span>
               <div class="app-btn-text">
                 <strong>PBD SEKOLAH</strong>
-                <span>Analisa Raport Pendidikan</span>
+                <span>Analisa Rapor Pendidikan</span>
               </div>
-               </a>
-            </div>
-              </article>
+            </a>
+          </div>
+        </article>
       </section>
     </main>
 
-    <footer>
-      PORTAL GURU SD NEGERI NAWANGSARI
-    </footer>
+    <footer>PORTAL GURU SD NEGERI NAWANGSARI &copy; 2026/2027</footer>
   </div>
 
   <script>
     (function () {
       const PASS_CODE = "nawang_wulan";
       const SESSION_KEY = "sdn_nawangsari_guru_unlocked";
-
       const overlay = document.getElementById("authOverlay");
       const form = document.getElementById("authForm");
       const input = document.getElementById("authPassword");
@@ -783,31 +565,18 @@
         }
       }
 
-      if (sessionStorage.getItem(SESSION_KEY) === "1") {
-        setUnlocked(true);
-      } else {
-        setUnlocked(false);
-      }
-
+      setUnlocked(sessionStorage.getItem(SESSION_KEY) === "1");
       toggleBtn.addEventListener("click", () => {
         const isPwd = input.type === "password";
         input.type = isPwd ? "text" : "password";
         toggleBtn.textContent = isPwd ? "Sembunyikan" : "Lihat";
       });
-
       form.addEventListener("submit", (e) => {
         e.preventDefault();
-        if (input.value === PASS_CODE) {
-          setUnlocked(true);
-        } else {
-          errorEl.textContent = "Kata sandi salah. Silakan coba lagi.";
-          input.select();
-        }
+        if (input.value === PASS_CODE) setUnlocked(true);
+        else { errorEl.textContent = "Kata sandi salah. Silakan coba lagi."; input.select(); }
       });
-
-      lockBtn.addEventListener("click", () => {
-        setUnlocked(false);
-      });
+      lockBtn.addEventListener("click", () => setUnlocked(false));
     })();
   </script>
 </body>
