@@ -738,6 +738,186 @@ body.dark-mode .nav-links a.nav-cta:hover {
   background: #fbbf24;
   color: #092c55;
 }
+
+/* =========================================================
+   ZONA 1: 5 MENU UTAMA PORTAL (TERPISAH & MENONJOL)
+   ========================================================= */
+.core-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-bottom: 34px;
+}
+
+.core-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 18px 14px;
+  border-radius: 20px;
+  background: var(--bg-card, #ffffff);
+  border: 1.5px solid var(--border-color, #e2e8f0);
+  box-shadow: 0 6px 18px rgba(9, 44, 85, 0.06);
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Garis aksen warna di bagian atas masing-masing menu utama */
+.core-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: var(--accent, #1d4ed8);
+}
+
+.core-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(18, 93, 165, 0.14);
+  border-color: var(--accent, #1d4ed8);
+}
+
+.core-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  background: var(--tile, #eaf5ff);
+  margin-bottom: 10px;
+}
+
+.core-card h3 {
+  margin: 0 0 4px 0;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-main, #092c55);
+  border: none;
+  padding: 0;
+}
+
+.core-card p {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--text-muted, #64748b);
+}
+
+/* Pemisah visual antar 5 Menu Utama & Daftar Aplikasi */
+.catalog-divider {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 10px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--border-color, #cbd5e1);
+}
+
+.catalog-divider h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--text-main, #092c55);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.catalog-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--primary-50, #eff6ff);
+  color: var(--primary-600, #1d4ed8);
+}
+
+/* =========================================================
+   ZONA 2: APLIKASI PEMBELAJARAN (RINGKAS & ESTETIK)
+   ========================================================= */
+.app-grid-compact {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.app-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-color, #e2e8f0);
+  border-radius: 14px;
+  text-decoration: none;
+  box-shadow: 0 2px 8px rgba(9, 44, 85, 0.03);
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.app-tile:hover {
+  transform: translateY(-2px);
+  border-color: #60a5fa;
+  box-shadow: 0 6px 14px rgba(18, 93, 165, 0.10);
+}
+
+.app-tile-icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  background: var(--tile, #e2faff);
+}
+
+.app-tile-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.app-tile-info strong {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-main, #092c55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-tile-info span {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--text-muted, #64748b);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-tile-arrow {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--primary-600, #1d4ed8);
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+/* Responsif Tablet & HP */
+@media (max-width: 960px) {
+  .core-menu-grid { grid-template-columns: repeat(3, 1fr); }
+  .app-grid-compact { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .core-menu-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .core-card { padding: 14px 10px; }
+  .app-grid-compact { grid-template-columns: 1fr; }
+}
     
   </style>
 </head>
@@ -1656,257 +1836,213 @@ body.dark-mode #profil div[style*="color:#1e293b"] {
     </div>
   </section>
 </div>
-    
+
+  
     <section class="section" id="aplikasi">
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">Belajar sambil mencoba</div>
-          <h2>Aplikasi Pembelajaran</h2>
-          <p class="section-desc">Kumpulan fitur digital yang dikembangkan untuk mendukung belajar siswa.</p>
-        </div>
-      </div>
-      
-      <div class="app-grid">
-        <article class="app-card" style="--tile:#e8f4ff">
-          <div class="app-icon">📝</div>
-          <h3>Latihan Soal</h3>
-          <p>Berlatih soal pilihan ganda dan periksa hasil latihan secara langsung.</p>
-          <a class="app-link" href="latihan/">Buka latihan →</a>
-        </article>
+  <div class="section-head">
+    <div>
+      <div class="section-kicker">Menu Utama & Layanan</div>
+      <h2>Layanan Portal Belajar</h2>
+      <p class="section-desc">Akses cepat ke latihan soal, LKPD, kuis, simulasi TKA, dan berkas unduhan sekolah.</p>
+    </div>
+  </div>
 
-        <article class="app-card" style="--tile:#fff4d9">
-          <div class="app-icon">📄</div>
-          <h3>LKPD Digital</h3>
-          <p>Lembar Kerja Peserta Didik interaktif berbasis isian & tugas mandiri.</p>
-          <a class="app-link" href="lkpd/">Buka LKPD →</a>
-        </article>
+  <!-- ZONA 1: 5 MENU UTAMA PORTAL -->
+  <div class="core-menu-grid">
+    <a class="core-card" href="latihan/" style="--tile:#e8f4ff; --accent:#1d4ed8;">
+      <div class="core-icon">📝</div>
+      <h3>Latihan Soal</h3>
+      <p>Soal pilihan ganda & nilai langsung</p>
+    </a>
 
-        <article class="app-card" style="--tile:#e8fff0">
-          <div class="app-icon">🎯</div>
-          <h3>Arena Kuis</h3>
-          <p>Uji pemahaman melalui kuis edukatif yang seru dan menantang.</p>
-          <a class="app-link" href="kuis/">Masuk arena kuis →</a>
-        </article>
+    <a class="core-card" href="lkpd/" style="--tile:#fff4d9; --accent:#d97706;">
+      <div class="core-icon">📄</div>
+      <h3>LKPD Digital</h3>
+      <p>Lembar kerja interaktif siswa</p>
+    </a>
 
-        <article class="app-card" style="--tile:#f2eaff">
-          <div class="app-icon">📊</div>
-          <h3>Simulasi TKA</h3>
-          <p>Simulasi Tes Kompetensi Akademik bergaya asesmen nasional untuk siswa.</p>
-          <a class="app-link" href="tka/">Mulai Simulasi →</a>
-        </article>
+    <a class="core-card" href="kuis/" style="--tile:#e8fff0; --accent:#16a34a;">
+      <div class="core-icon">🎯</div>
+      <h3>Arena Kuis</h3>
+      <p>Kuis edukatif seru & menantang</p>
+    </a>
 
-        <!-- Pusat Unduhan (Desain Diseragamkan) -->
-        <article class="app-card" style="--tile:#e8f4ff">
-          <div class="app-icon">📥</div>
-          <h3>Pusat Unduhan</h3>
-          <p>Unduh berkas administrasi, formulir sekolah, dan dokumen pendukung pembelajaran.</p>
-          <a class="app-link" href="unduhan.html">Buka Unduhan →</a>
-        </article>
+    <a class="core-card" href="tka/" style="--tile:#f2eaff; --accent:#7c3aed;">
+      <div class="core-icon">📊</div>
+      <h3>Simulasi TKA</h3>
+      <p>Latihan bergaya asesmen nasional</p>
+    </a>
 
-        <!-- Kamus Bahasa Indonesia (Langsung ke Aplikasi Netlify) -->
-        <article class="app-card" style="--tile:#e2faff">
-          <div class="app-icon">📖</div>
-          <h3>Kamus Bahasa Indonesia</h3>
-          <p>Cari arti kosakata, istilah pelajaran, dan sinonim untuk jenjang SD Kelas 1–6.</p>
-          <a class="app-link" href="https://kamus-sekolah.netlify.app/" target="_blank" rel="noopener">Buka Kamus ↗</a>
-        </article>
+    <a class="core-card" href="unduhan.html" style="--tile:#e0f2fe; --accent:#0284c7;">
+      <div class="core-icon">📥</div>
+      <h3>Pusat Unduhan</h3>
+      <p>Formulir & dokumen sekolah</p>
+    </a>
+  </div>
 
-        <!-- Konversi Satuan (Langsung ke Aplikasi Netlify) -->
-        <article class="app-card" style="--tile:#e2faff">
-          <div class="app-icon">📖</div>
-          <h3>Konversi satuan secara langsung</h3>
-          <p>Konversi satuan: Panjang, Masa, Berat, Waktu, Luas, Kecepatan, Suhu.</p>
-          <a class="app-link" href="https://konversi-satuan-sdnawangsari.netlify.app/" target="_blank" rel="noopener">Buka Aplikasi ↗</a>
-        </article>
+  <!-- PEMISAH VISUAL -->
+  <div class="catalog-divider">
+    <h3>🚀 Aplikasi & Game Pembelajaran</h3>
+    <span class="catalog-badge">25 Aplikasi Interaktif</span>
+  </div>
 
-        <!-- Geometri (Langsung ke Aplikasi Netlify) -->
-        <article class="app-card" style="--tile:#e2faff">
-          <div class="app-icon">📐</div>
-          <h3>Geometri/Bangun Ruang</h3>
-          <p>Belajar Geometri/Bangun Ruang Lengkap dengan rumus dan latihan soal.</p>
-          <a class="app-link" href="https://geometri-lengkap-kelas5-6.netlify.app/" target="_blank" rel="noopener">Buka Aplikasi ↗</a>
-        </article>
+  <!-- ZONA 2: KATALOG APLIKASI RINGKAS -->
+  <div class="app-grid-compact">
+    <a class="app-tile" href="https://kamus-sekolah.netlify.app/" target="_blank" rel="noopener" style="--tile:#e2faff;">
+      <div class="app-tile-icon">📖</div>
+      <div class="app-tile-info"><strong>Kamus Bahasa Indonesia</strong><span>Kosakata & sinonim SD</span></div>
+      <span class="app-tile-arrow">↗</span>
+    </a>
 
-         <!-- Kamus Bahasa Inggris (Langsung ke Aplikasi Netlify) -->
-        <article class="app-card" style="--tile:#e2faff">
-          <div class="app-icon">📖</div>
-          <h3>Kamus Bahasa Inggris</h3>
-          <p>Cari arti kosakata, istilah pelajaran bahasa inggris.</p>
-          <a class="app-link" href="https://bahasa-inggris-sd.netlify.app/" target="_blank" rel="noopener">Buka Aplikasi ↗</a>
-        </article>
+    <a class="app-tile" href="https://konversi-satuan-sdnawangsari.netlify.app/" target="_blank" rel="noopener" style="--tile:#e8f4ff;">
+      <div class="app-tile-icon">📏</div>
+      <div class="app-tile-info"><strong>Konversi Satuan</strong><span>Panjang, berat, waktu, suhu</span></div>
+      <span class="app-tile-arrow">↗</span>
+    </a>
 
-        <!-- petualangan numerasi (Langsung ke Aplikasi Netlify) -->
-        <article class="app-card" style="--tile:#e2faff">
-          <div class="app-icon">🚀</div>
-          <h3>Petualangan Numerasi Antariksa</h3>
-          <p>Untuk semua kelas.</p>
-          <a class="app-link" href="https://antarikas-matematika-sdnawangsari.netlify.app/" target="_blank" rel="noopener">Buka Aplikasi ↗</a>
-        </article>
+    <a class="app-tile" href="https://geometri-lengkap-kelas5-6.netlify.app/" target="_blank" rel="noopener" style="--tile:#f2eaff;">
+      <div class="app-tile-icon">📐</div>
+      <div class="app-tile-info"><strong>Geometri / Bangun Ruang</strong><span>Rumus & latihan kelas 5–6</span></div>
+      <span class="app-tile-arrow">↗</span>
+    </a>
 
-        <!-- petualangan numerasi (Langsung ke Aplikasi Netlify) -->
-        <article class="app-card" style="--tile:#e2faff">
-          <div class="app-icon">🚀</div>
-          <h3>Petualangan Numerasi Antariksa</h3>
-          <p>Untuk kelas 1 dan 2.</p>
-          <a class="app-link" href="https://matematika-kelas1-2.netlify.app/" target="_blank" rel="noopener">Buka Aplikasi ↗</a>
-        </article>
+    <a class="app-tile" href="https://bahasa-inggris-sd.netlify.app/" target="_blank" rel="noopener" style="--tile:#fff4d9;">
+      <div class="app-tile-icon">📘</div>
+      <div class="app-tile-info"><strong>Kamus Bahasa Inggris</strong><span>Kosakata & istilah dasar</span></div>
+      <span class="app-tile-arrow">↗</span>
+    </a>
 
-        <!-- petualangan super mario (Langsung ke Aplikasi Netlify) -->
-        <article class="app-card" style="--tile:#e2faff">
-          <div class="app-icon">🌿</div>
-          <h3>Petualangan Nawang dan Sari</h3>
-          <p>Untuk semua kelas</p>
-          <a class="app-link" href="https://petualangan-nawang-sari.netlify.app/" target="_blank" rel="noopener">Buka Aplikasi ↗</a>
-        </article>
+    <a class="app-tile" href="https://antarikas-matematika-sdnawangsari.netlify.app/" target="_blank" rel="noopener" style="--tile:#e8fff0;">
+      <div class="app-tile-icon">🚀</div>
+      <div class="app-tile-info"><strong>Numerasi Antariksa</strong><span>Semua kelas</span></div>
+      <span class="app-tile-arrow">↗</span>
+    </a>
 
-        <!-- kpk dan fpb (Langsung ke Aplikasi Netlify) -->
-        <article class="app-card" style="--tile:#e2faff">
-          <div class="app-icon">🧮</div>
-          <h3>KPK dan FPB</h3>
-          <p>Untuk kelas 4, 5, 6</p>
-          <a class="app-link" href="https://kpk-fpb-nawangsari.netlify.app/" target="_blank" rel="noopener">Buka Aplikasi ↗</a>
-        </article>
+    <a class="app-tile" href="https://matematika-kelas1-2.netlify.app/" target="_blank" rel="noopener" style="--tile:#e8fff0;">
+      <div class="app-tile-icon">🚀</div>
+      <div class="app-tile-info"><strong>Numerasi Kelas 1 & 2</strong><span>Dasar berhitung antariksa</span></div>
+      <span class="app-tile-arrow">↗</span>
+    </a>
 
-        <!-- petualangan tangga satuan (Langsung ke Aplikasi Netlify) -->
-        <article class="app-card" style="--tile:#e2faff">
-          <div class="app-icon">🚀</div>
-          <h3>Tangga Satuan Antariksa</h3>
-          <p>Untuk kelas 3 - 6.</p>
-          <a class="app-link" href="https://tangga-satuan.netlify.app/" target="_blank" rel="noopener">Buka Aplikasi ↗</a>
-        </article>
+    <a class="app-tile" href="https://petualangan-nawang-sari.netlify.app/" target="_blank" rel="noopener" style="--tile:#e8fff0;">
+      <div class="app-tile-icon">🌿</div>
+      <div class="app-tile-info"><strong>Petualangan Nawang & Sari</strong><span>Game edukasi semua kelas</span></div>
+      <span class="app-tile-arrow">↗</span>
+    </a>
 
-        <!-- Bahasa Inggris (Langsung ke Aplikasi Netlify) -->
-        <article class="app-card" style="--tile:#e2faff">
-          <div class="app-icon">📖</div>
-          <h3>Petualangan Bahasa Inggris</h3>
-          <p>Materi dasar pelajaran bahasa inggris.</p>
-          <a class="app-link" href="https://petualangan-binggris-sdn-nawangsari.netlify.app/" target="_blank" rel="noopener">Buka Aplikasi ↗</a>
-        </article>
+    <a class="app-tile" href="https://kpk-fpb-nawangsari.netlify.app/" target="_blank" rel="noopener" style="--tile:#e2faff;">
+      <div class="app-tile-icon">🧮</div>
+      <div class="app-tile-info"><strong>KPK dan FPB</strong><span>Kelas 4, 5, 6</span></div>
+      <span class="app-tile-arrow">↗</span>
+    </a>
 
-        <!-- Ipas fase B (Langsung ke Aplikasi Netlify) -->
-        <article class="app-card" style="--tile:#e2faff">
-          <div class="app-icon">🌴</div>
-          <h3>Petualangan IPAS</h3>
-          <p>Materi IPAS Fase B.</p>
-          <a class="app-link" href="https://ipas-fase-b.netlify.app/" target="_blank" rel="noopener">Buka Aplikasi ↗</a>
-        </article>
+    <a class="app-tile" href="https://tangga-satuan.netlify.app/" target="_blank" rel="noopener" style="--tile:#f2eaff;">
+      <div class="app-tile-icon">🪜</div>
+      <div class="app-tile-info"><strong>Tangga Satuan Antariksa</strong><span>Kelas 3–6</span></div>
+      <span class="app-tile-arrow">↗</span>
+    </a>
 
-        <!-- Bahasa Inggris SD (Langsung ke Aplikasi Netlify) -->
-        <article class="app-card" style="--tile:#e2faff">
-          <div class="app-icon">🚀</div>
-          <h3>Petualangan Bahasa Inggris Antariksa</h3>
-          <p>Untuk semua kelas.</p>
-          <a class="app-link" href="https://petualangan-bahasa-inggris.netlify.app/" target="_blank" rel="noopener">Buka Aplikasi ↗</a>
-        </article>
+    <a class="app-tile" href="https://petualangan-binggris-sdn-nawangsari.netlify.app/" target="_blank" rel="noopener" style="--tile:#fff4d9;">
+      <div class="app-tile-icon">📖</div>
+      <div class="app-tile-info"><strong>Petualangan B. Inggris</strong><span>Materi dasar SD</span></div>
+      <span class="app-tile-arrow">↗</span>
+    </a>
 
-        <!-- kpk dan fpb solitaire (Langsung ke Aplikasi Netlify) -->
-        <article class="app-card" style="--tile:#e2faff">
-          <div class="app-icon">🧮</div>
-          <h3>KPK dan FPB Kartu Solitaire</h3>
-          <p>Untuk kelas 4, 5, 6</p>
-          <a class="app-link" href="https://solitaire-kpk-fpb.netlify.app/" target="_blank" rel="noopener">Buka Aplikasi ↗</a>
-        </article>
+    <a class="app-tile" href="https://ipas-fase-b.netlify.app/" target="_blank" rel="noopener" style="--tile:#e8fff0;">
+      <div class="app-tile-icon">🌴</div>
+      <div class="app-tile-info"><strong>Petualangan IPAS</strong><span>Materi IPAS Fase B</span></div>
+      <span class="app-tile-arrow">↗</span>
+    </a>
 
-        <!-- Hari pahlawan (Langsung ke Aplikasi Netlify) -->
-        <article class="app-card" style="--tile:#e2faff">
-          <div class="app-icon">📖</div>
-          <h3>Petualangan Hari Pahlawan</h3>
-          <p>Materi Pendidikan Pancasila.</p>
-          <a class="app-link" href="https://petualangan-hari-pahlawan.netlify.app/" target="_blank" rel="noopener">Buka Aplikasi ↗</a>
-        </article>
+    <a class="app-tile" href="https://petualangan-bahasa-inggris.netlify.app/" target="_blank" rel="noopener" style="--tile:#e8f4ff;">
+      <div class="app-tile-icon">🚀</div>
+      <div class="app-tile-info"><strong>B. Inggris Antariksa</strong><span>Semua kelas</span></div>
+      <span class="app-tile-arrow">↗</span>
+    </a>
 
-        <!-- Hari anak sedunia (Langsung ke Aplikasi Netlify) -->
-        <article class="app-card" style="--tile:#e2faff">
-          <div class="app-icon">📖</div>
-          <h3>Petualangan Hari Anak</h3>
-          <p>Materi Pendidikan Pancasila, IPAS.</p>
-          <a class="app-link" href="https://hari-anak-sedunia2026.netlify.app/" target="_blank" rel="noopener">Buka Aplikasi ↗</a>
-        </article>
+    <a class="app-tile" href="https://solitaire-kpk-fpb.netlify.app/" target="_blank" rel="noopener" style="--tile:#e2faff;">
+      <div class="app-tile-icon">🃏</div>
+      <div class="app-tile-info"><strong>Solitaire KPK & FPB</strong><span>Kelas 4, 5, 6</span></div>
+      <span class="app-tile-arrow">↗</span>
+    </a>
 
-        <!-- kpk dan fpb solitaire (Langsung ke Aplikasi Netlify) -->
-        <article class="app-card" style="--tile:#e2faff">
-          <div class="app-icon">🧮</div>
-          <h3>KPK, FPB, Kelipatan, Ganjil genap Mobil Balap</h3>
-          <p>Untuk kelas 4, 5, 6</p>
-          <a class="app-link" href="https://balap-mobil-numerasi.netlify.app/" target="_blank" rel="noopener">Buka Aplikasi ↗</a>
-        </article>
+    <a class="app-tile" href="https://petualangan-hari-pahlawan.netlify.app/" target="_blank" rel="noopener" style="--tile:#ffe9e9;">
+      <div class="app-tile-icon">🇮🇩</div>
+      <div class="app-tile-info"><strong>Petualangan Hari Pahlawan</strong><span>Pendidikan Pancasila</span></div>
+      <span class="app-tile-arrow">↗</span>
+    </a>
 
-        <!---sniper matematika (Langsung ke Aplikasi Netlify) -->
-        <article class="app-card" style="--tile:#e2faff">
-          <div class="app-icon">🔭</div>
-          <h3>Sniper angka</h3>
-          <p>Untuk semua kelas</p>
-          <a class="app-link" href="https://penembak-jitu-mathematics.netlify.app/" target="_blank" rel="noopener">Buka Aplikasi ↗</a>
-        </article>
+    <a class="app-tile" href="https://hari-anak-sedunia2026.netlify.app/" target="_blank" rel="noopener" style="--tile:#fff4d9;">
+      <div class="app-tile-icon">🎈</div>
+      <div class="app-tile-info"><strong>Petualangan Hari Anak</strong><span>Pancasila & IPAS</span></div>
+      <span class="app-tile-arrow">↗</span>
+    </a>
 
-         <!---hri guru nasional (Langsung ke Aplikasi Netlify) -->
-        <article class="app-card" style="--tile:#e2faff">
-          <div class="app-icon">✍️</div>
-          <h3>Selamat Hari Guru Nasional 2026</h3>
-          <p>Kuis Hari Guru</p>
-          <a class="app-link" href="https://hari-guru-nasional-sd-nawangsari.netlify.app/" target="_blank" rel="noopener">Buka Aplikasi ↗</a>
-        </article>
+    <a class="app-tile" href="https://balap-mobil-numerasi.netlify.app/" target="_blank" rel="noopener" style="--tile:#e8f4ff;">
+      <div class="app-tile-icon">🏎️</div>
+      <div class="app-tile-info"><strong>Mobil Balap Numerasi</strong><span>KPK, FPB, Kelipatan</span></div>
+      <span class="app-tile-arrow">↗</span>
+    </a>
 
-        <!-- Hari anak sedunia (Langsung ke Aplikasi Netlify) -->
-        <article class="app-card" style="--tile:#e2faff">
-          <div class="app-icon">📖</div>
-          <h3>Jelajah Nusantara</h3>
-          <p>Wilayah Indonesia dari Sabang - Merauke.</p>
-          <a class="app-link" href="https://jelajah-nusantara.netlify.app/" target="_blank" rel="noopener">Buka Aplikasi ↗</a>
-        </article>
+    <a class="app-tile" href="https://penembak-jitu-mathematics.netlify.app/" target="_blank" rel="noopener" style="--tile:#f2eaff;">
+      <div class="app-tile-icon">🔭</div>
+      <div class="app-tile-info"><strong>Sniper Angka</strong><span>Semua kelas</span></div>
+      <span class="app-tile-arrow">↗</span>
+    </a>
 
-        <!-- Sains IPAS Kelas 3 (Langsung ke Aplikasi Netlify) -->
-        <article class="app-card" style="--tile:#e2faff">
-          <div class="app-icon">🚀</div>
-          <h3>Sains IPAS Kelas 3</h3>
-          <p>Simulator IPAS Interaktif Kelas 3</p>
-          <a class="app-link" href="https://sains-ipas-kelas3.netlify.app/" target="_blank" rel="noopener">Buka Aplikasi ↗</a>
-        </article>
+    <a class="app-tile" href="https://hari-guru-nasional-sd-nawangsari.netlify.app/" target="_blank" rel="noopener" style="--tile:#fff4d9;">
+      <div class="app-tile-icon">✍️</div>
+      <div class="app-tile-info"><strong>Kuis Hari Guru 2026</strong><span>Edisi khusus HGN</span></div>
+      <span class="app-tile-arrow">↗</span>
+    </a>
 
-        <!-- IPAS Kelas 3 (Langsung ke Aplikasi Netlify) -->
-        <article class="app-card" style="--tile:#e2faff">
-          <div class="app-icon">🚀</div>
-          <h3>Plant vs Zombie IPAS Kelas 3</h3>
-          <p>Mengadopsi permainan Plants Vs Zombie</p>
-          <a class="app-link" href="https://plant-vs-zombie.netlify.app/" target="_blank" rel="noopener">Buka Aplikasi ↗</a>
-        </article>
+    <a class="app-tile" href="https://jelajah-nusantara.netlify.app/" target="_blank" rel="noopener" style="--tile:#ffe9e9;">
+      <div class="app-tile-icon">🗺️</div>
+      <div class="app-tile-info"><strong>Jelajah Nusantara</strong><span>Sabang sampai Merauke</span></div>
+      <span class="app-tile-arrow">↗</span>
+    </a>
 
-        <!-- Mapel campur Kelas 3 dan 4 (Langsung ke Aplikasi Netlify) -->
-        <article class="app-card" style="--tile:#e2faff">
-          <div class="app-icon">🚀</div>
-          <h3>Permainan Fase B, Mapel campur</h3>
-          <p>Mengadopsi permainan Who wants to be a millionaire</p>
-          <a class="app-link" href="https://who-wantstobemillionaire-sdnawangsari.netlify.app/" target="_blank" rel="noopener">Buka Aplikasi ↗</a>
-        </article>
+    <a class="app-tile" href="https://sains-ipas-kelas3.netlify.app/" target="_blank" rel="noopener" style="--tile:#e8fff0;">
+      <div class="app-tile-icon">🔬</div>
+      <div class="app-tile-info"><strong>Sains IPAS Kelas 3</strong><span>Simulator interaktif</span></div>
+      <span class="app-tile-arrow">↗</span>
+    </a>
 
-        <!-- Mapel bahasa indonesia Kelas 3 dan 4 (Langsung ke Aplikasi Netlify) -->
-        <article class="app-card" style="--tile:#e2faff">
-          <div class="app-icon">🚀</div>
-          <h3>Galaksi Aksara</h3>
-          <p>Bahasa Indonesia Fase B</p>
-          <a class="app-link" href="https://p-hwm5cilr3bq5.zocri.app/" target="_blank" rel="noopener">Buka Aplikasi ↗</a>
-        </article>
+    <a class="app-tile" href="https://plant-vs-zombie.netlify.app/" target="_blank" rel="noopener" style="--tile:#e8fff0;">
+      <div class="app-tile-icon">🌻</div>
+      <div class="app-tile-info"><strong>Plant vs Zombie IPAS</strong><span>Game IPAS Kelas 3</span></div>
+      <span class="app-tile-arrow">↗</span>
+    </a>
 
-        <!-- Mapel ipas fase b dan c (Langsung ke Aplikasi google sites) -->
-        <article class="app-card" style="--tile:#e2faff">
-          <div class="app-icon">🪐</div>
-          <h3>Tata Surya</h3>
-          <p>Orbit Tata Surya Interaktif</p>
-          <a class="app-link" href="https://sites.google.com/view/orbit-tata-surya-interaktif/full-page-embed" target="_blank" rel="noopener">Buka Aplikasi ↗</a>
-        </article>
+    <a class="app-tile" href="https://who-wantstobemillionaire-sdnawangsari.netlify.app/" target="_blank" rel="noopener" style="--tile:#f2eaff;">
+      <div class="app-tile-icon">💡</div>
+      <div class="app-tile-info"><strong>Who Wants to Be Millionaire</strong><span>Mapel campur Fase B</span></div>
+      <span class="app-tile-arrow">↗</span>
+    </a>
 
-        <!-- Mapel matematika fase b dan c (Langsung ke Aplikasi netlify) -->
-        <article class="app-card" style="--tile:#e2faff">
-          <div class="app-icon">🪐</div>
-          <h3>Bangun Ruang</h3>
-          <p>Belajar bangun ruang secara 3 dimensi</p>
-          <a class="app-link" href="https://bangun-ruang-sd-nawangsari.netlify.app/" target="_blank" rel="noopener">Buka Aplikasi ↗</a>
-        </article>
-      </div>
-        
-      </div>
-      <div class="notice">ℹ️ Menu latihan, simulasi, dan kuis mandiri akan dikembangkan bertahap. Untuk mulai belajar, silakan pilih kelas pada bagian “Ayo, Pilih Kelasmu!”.</div>
-    </section>
+    <a class="app-tile" href="https://p-hwm5cilr3bq5.zocri.app/" target="_blank" rel="noopener" style="--tile:#e8f4ff;">
+      <div class="app-tile-icon">🌌</div>
+      <div class="app-tile-info"><strong>Galaksi Aksara</strong><span>Bahasa Indonesia Fase B</span></div>
+      <span class="app-tile-arrow">↗</span>
+    </a>
+
+    <a class="app-tile" href="https://sites.google.com/view/orbit-tata-surya-interaktif/full-page-embed" target="_blank" rel="noopener" style="--tile:#e2faff;">
+      <div class="app-tile-icon">🪐</div>
+      <div class="app-tile-info"><strong>Tata Surya</strong><span>Orbit interaktif</span></div>
+      <span class="app-tile-arrow">↗</span>
+    </a>
+
+    <a class="app-tile" href="https://bangun-ruang-sd-nawangsari.netlify.app/" target="_blank" rel="noopener" style="--tile:#f2eaff;">
+      <div class="app-tile-icon">🧊</div>
+      <div class="app-tile-info"><strong>Bangun Ruang 3D</strong><span>Matematika Fase B & C</span></div>
+      <span class="app-tile-arrow">↗</span>
+    </a>
+  </div>
+
+  <div class="notice">ℹ️ Pilih salah satu layanan portal di atas atau jelajahi katalog aplikasi interaktif untuk mulai berlatih.</div>
+</section>
+
+    
 
     <div class="feature-band">
       <section class="section" id="profil">
